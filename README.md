@@ -8,7 +8,11 @@ This is a project to act as a proof of concept for the proposed Layer7 OAuth imp
 4) Requests should occur within and outside of the OAuth token validity period
     - Two inside the token validity
     - One inside and one outside (how are we handling token regeneration)
+5) Include tests for code
+    - [Unit](https://docs.python.org/3/library/unittest.html#module-unittest)
+    - [End to End](https://playwright.dev/docs/intro)
 
 ## Resources
 - [Django](https://docs.djangoproject.com/en/5.2/intro/tutorial01/)
 - [Entra](https://learn.microsoft.com/en-us/entra/fundamentals/what-is-entra)
+- [Writing Tests in Django](https://docs.djangoproject.com/en/5.2/topics/testing/overview/)
