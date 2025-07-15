@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .result-box {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .result-box h3 {
+            margin: 0 0 10px;
+            color: #0073e6;
+        }
+
+        .result-box p {
+            margin: 4px 0;
+        }
+
+        a {
+            color: #0056b3;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Results</h1>
+
+        {% if results %}
+            {% for person in results %}
+                <div class="result-box">
+                    <h3>{{ person.name }}</h3>
+                    <p><strong>Role:</strong> {{ person.role }}</p>
+                    <p><strong>Phone:</strong> {{ person.phone }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="text-align: center;">No results found.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
