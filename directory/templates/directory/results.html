@@ -60,6 +60,7 @@
                     <h3>{{ person.name }}</h3>
                     <p><strong>Role:</strong> {{ person.role }}</p>
                     <p><strong>Phone:</strong> {{ person.phone }}</p>
+                    <p><a href="{% url 'person_detail' person.id %}">View Details</a></p>
                 </div>
             {% endfor %}
         {% else %}

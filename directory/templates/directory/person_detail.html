@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ person.name }} - Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 40px auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0073e6;
+        }
+
+        p {
+            margin: 8px 0;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            color: #0073e6;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>{{ person.name }}</h1>
+        <p><strong>Role:</strong> {{ person.role }}</p>
+        <p><strong>Phone:</strong> {{ person.phone }}</p>
+        <p><strong>Email:</strong> {{ person.email }}</p>
+        <p><strong>Office:</strong> {{ person.office }}</p>
+        <a href="{% url 'results' %}">← Back to Results</a>
+    </div>
+</body>
+</html>
