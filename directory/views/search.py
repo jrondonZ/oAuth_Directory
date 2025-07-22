@@ -1,5 +1,6 @@
 
 import time
+import requests
 from django.shortcuts import redirect, render
 from django.conf import settings
 from urllib.parse import urlencode
@@ -46,19 +47,47 @@ def get_valid_token():
 
 def search_view(request):
     if request.method == 'POST':
-        token = get_valid_token()
-        query = request.POST.get('query')
+        #token = get_valid_token()
+        #query = request.POST.get('query')
+        query = request.POST.get('query', '').strip()
+        results = []
+        if query:
+            #Call Random User API to get 20 users
+            response = requests.get('https://randomuser.me/api/', params={'results': 20, 'nat': 'us'})
+            if response.status_code == 200:
+                data = response.json()
+                users = data.get('results', [])
 
-        #(replace with API call later)
-        mock_results = [
-            {'id': '1', 'name': 'Alice Johnson'},
-            {'id': '2', 'name': 'Bob Smith'},
-            {'id': '3', 'name': 'Charlie Lee'},
-        ]
-        filtered = [r for r in mock_results if query.lower() in r['name'].lower()]
-        return render(request, 'directory/search_results.html', {'results': filtered})
+                #Filter users by name matching query
+                for user in users:
+                    full_name = f"{user['name']['first']} {user['name']['last']}"
+                    if query.lower() in full_name.lower():
+                        results.append({
+                            'id': user['login']['uuid'],
+                            'name': full_name,
+                            'email': user['email'],
+                            'phone': user['phone'],
+                            'location': f"{user['location']['city']}, {user['location']['state']}"
+                        })
 
+        return render(request, 'directory/results.html', {
+            'results': results,
+            'query': query,
+        })
+
+    # For non-GET requests, just show the empty search page
     return render(request, 'directory/home.html')
+        
+        #(replace with API call later)
+       #mock_results = [
+            #{'id': '1', 'name': 'Alice Johnson'},
+            #{'id': '2', 'name': 'Bob Smith'},
+            #{'id': '3', 'name': 'Charlie Lee'},
+        #]
+       # filtered = [r for r in mock_results if query.lower() in r['name'].lower()]
+        #return render(request, 'directory/search_results.html', {'results': filtered})
+
+    #return render(request, 'directory/home.html')
 
 
 def profile_view(request, profile_id):
