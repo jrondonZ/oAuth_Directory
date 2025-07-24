@@ -41,13 +41,19 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>{{ person.name }}</h1>
-        <p><strong>Role:</strong> {{ person.role }}</p>
-        <p><strong>Phone:</strong> {{ person.phone }}</p>
-        <p><strong>Email:</strong> {{ person.email }}</p>
-        <p><strong>Office:</strong> {{ person.office }}</p>
-        <a href="{% url 'results' %}">← Back to Results</a>
-    </div>
+    <h1>Results for "{{ query }}"</h1>
+    {% if results %}
+        <ul>
+        {% for person in results %}
+            <li>
+                {{ person.name }} — {{ person.email }} — {{ person.phone }} — {{ person.location }}
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No results found.</p>
+    {% endif %}
+
+    <a href="{% url 'search' %}">Back to search</a>
 </body>
 </html>
