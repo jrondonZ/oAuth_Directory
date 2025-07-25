@@ -52,15 +52,14 @@
 </head>
 <body>
     <div class="container">
-        <h1>Results</h1>
+        <h1>Search Results for "{{ query }}"</h1>
 
         {% if results %}
             {% for person in results %}
                 <div class="result-box">
                     <h3>{{ person.name }}</h3>
-                    <p><strong>Role:</strong> {{ person.role }}</p>
+                    <p><strong>Email:</strong> {{ person.email }}</p>
                     <p><strong>Phone:</strong> {{ person.phone }}</p>
-                    <p><a href="{% url 'person_detail' person.id %}">View Details</a></p>
                 </div>
             {% endfor %}
         {% else %}

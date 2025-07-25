@@ -46,6 +46,7 @@ def get_valid_token():
 # ------------------ Directory Views ------------------
 
 def search_view(request):
+<<<<<<< HEAD
     if request.method == 'POST':
         #token = get_valid_token()
         #query = request.POST.get('query')
@@ -102,6 +103,10 @@ def profile_view(request, profile_id):
 
     profile = mock_profiles.get(profile_id, {'name': 'Unknown'})
     return render(request, 'directory/profile.html', {'profile': profile})
+=======
+>>>>>>> add-randomuser-api
 
+    return render(request, 'directory/search.html')
+        
 
 
