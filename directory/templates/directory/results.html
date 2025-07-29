@@ -1,3 +1,4 @@
+<!-- directory/templates/directory/results.html -->
 <!DOCTYPE html>
 <html>
 <head>
@@ -5,66 +6,42 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
+            background-color: #ffffff;
             margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 700px;
-            margin: 40px auto;
             padding: 20px;
         }
 
         h1 {
             text-align: center;
-            margin-bottom: 30px;
-            color: #333;
         }
 
-        .result-box {
-            background-color: #fff;
-            border: 1px solid #ddd;
+        .user {
+            border: 1px solid #ccc;
             border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            margin: 10px auto;
+            padding: 10px;
+            max-width: 600px;
+            background-color: #f9f9f9;
         }
 
-        .result-box h3 {
-            margin: 0 0 10px;
-            color: #0073e6;
+        .user h3 {
+            margin: 0 0 5px;
         }
 
-        .result-box p {
-            margin: 4px 0;
-        }
-
-        a {
-            color: #0056b3;
-            text-decoration: none;
-        }
-
-        a:hover {
-            text-decoration: underline;
+        .user p {
+            margin: 2px 0;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Search Results for "{{ query }}"</h1>
+    <h1>Directory Results</h1>
 
-        {% if results %}
-            {% for person in results %}
-                <div class="result-box">
-                    <h3>{{ person.name }}</h3>
-                    <p><strong>Email:</strong> {{ person.email }}</p>
-                    <p><strong>Phone:</strong> {{ person.phone }}</p>
-                </div>
-            {% endfor %}
-        {% else %}
-            <p style="text-align: center;">No results found.</p>
-        {% endif %}
+    {% for user in results %}
+    <div class="user">
+        <h3>{{ user.name }}</h3>
+        <p>Email: {{ user.email }}</p>
+        <p>Phone: {{ user.phone }}</p>
     </div>
+    {% endfor %}
 </body>
 </html>
