@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Search</title>
+    <title>Search Directory</title>
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -12,31 +12,19 @@
 
         .container {
             max-width: 700px;
-            margin: 40px auto;
+            margin: 100px auto;
             padding: 20px;
+            text-align: center;
         }
 
         h1 {
-            text-align: center;
             margin-bottom: 30px;
             color: #333;
         }
 
-        form {
-            display: flex;
-            justify-content: center;
-            margin-bottom: 20px;
-        }
-
-        input[type="text"] {
-            width: 70%;
-            padding: 10px;
-            border-radius: 4px;
-            border: 1px solid #ddd;
-        }
-
-        input[type="submit"] {
-            padding: 10px 15px;
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
             border-radius: 4px;
             border: none;
             background-color: #0073e6;
@@ -44,41 +32,19 @@
             cursor: pointer;
         }
 
-        input[type="submit"]:hover {
+        button:hover {
             background-color: #005bb5;
         }
     </style>
-    <title>Search Directory</title>
 </head>
 <body>
-    <h1>Search Directory</h1>
-    <form action="{% url 'results' %}" method="get">
-        <button type="submit">Search</button>
-    </form>
+    <div class="container">
+        <h1>Welcome to the Directory</h1>
+        <form action="{% url 'results' %}" method="get">
+            <button type="submit">Search</button>
+        </form>
+    </div>
 </body>
 </html>
-<!-- <body>
-    <div class="container">
-        <h1>Search Directory</h1>
-        <form method="GET" action="{% url 'results' %}">
-        <form method="GET" action="
-            <input type="text" name="q" placeholder="Search by name, role, or office..." required>
-            <input type="submit" value="Search">
-        </form>
-
-        {% if results %}
-            <h2>Search Results</h2>
-            {% for person in results %}
-                <div class="result-box">
-                    <h3><a href="{% url 'person_detail' person.id %}">{{ person.name }}</a></h3>
-                    <p><strong>Role:</strong> {{ person.role }}</p>
-                    <p><strong>Office:</strong> {{ person.office }}</p>
-                </div>
-            {% endfor %}
-        {% else %}
-            <p>No results found.</p>
-        {% endif %}
-    </div>
-
 
 
