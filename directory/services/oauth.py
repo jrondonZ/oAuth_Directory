@@ -16,4 +16,6 @@ def get_oauth_token():
         scope=settings.OAUTH_SCOPE
     )
     
-    return token['access_token']
+    return token
+
+#----------------------------------------------------------------------------------------------
