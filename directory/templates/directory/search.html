@@ -41,7 +41,8 @@
 <body>
     <div class="container">
         <h1>Welcome to the Directory</h1>
-        <form action="{% url 'results' %}" method="get">
+        <form method="get" action="{% url 'results' %}">
+            <input type="text" name="q" placeholder="Search directory..." required>
             <button type="submit">Search</button>
         </form>
     </div>
