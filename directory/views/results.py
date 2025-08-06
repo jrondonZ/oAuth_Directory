@@ -5,11 +5,6 @@ from directory.services.oauth import get_oauth_token, create_oauth_session
 from requests_oauthlib import OAuth2Session
 from django.conf import settings
 
-import json
-
-
-#---------------------------------------------------------------------------------------------------------------------------
-
 def results_view(request):
     query = request.GET.get("q", "").strip()
     results = []

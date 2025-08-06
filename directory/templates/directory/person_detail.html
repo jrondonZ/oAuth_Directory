@@ -41,19 +41,44 @@
     </style>
 </head>
 <body>
-    <h1>Results for "{{ query }}"</h1>
-    {% if results %}
-        <ul>
-        {% for person in results %}
-            <li>
-                {{ person.name }} — {{ person.email }} — {{ person.phone }} — {{ person.location }}
-            </li>
-        {% endfor %}
-        </ul>
-    {% else %}
-        <p>No results found.</p>
+<h1>Results for "{{ person.name }}"</h1>
+<div class="container">
+    {% if person.name %}
+    <div class="detail-item">
+        <div class="detail-value">Name: {{ person.name }}</div>
+    </div>
     {% endif %}
 
-    <a href="{% url 'search' %}">Back to search</a>
+
+    {% if person.title %}
+    <div class="detail-item">
+        <div class="detail-value"> Title: {{ person.title }}</div>
+    </div>
+    {% endif %}
+
+    {% if person.organization %}
+    <div class="detail-item">
+        <div class="detail-value">Organization: {{ person.organization }}</div>
+    </div>
+    {% endif %}
+
+    {% if person.NetId %}
+    <div class="detail-item">
+        <div class="detail-value"> NetId: {{ person.NetId }}</div>
+    </div>
+    {% endif %}
+
+    {% if person.upi %}
+    <div class="detail-item">
+        <div class="detail-value"> UPI: {{ person.upi }}</div>
+    </div>
+    {% endif %}
+
+    <div class="action-buttons">
+        <a href="{% url 'results' %}" class="btn btn-outline">Back to Results</a>
+        <a href="{% url 'search' %}" class="btn btn-primary">New Search</a>
+    </div>
+</div>
 </body>
 </html>
+<!DOCTYPE html>

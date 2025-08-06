@@ -49,6 +49,9 @@
 
     {% if results %}
         {% for person in results %}
+        <a href="{% url 'person_detail' person.upi %} " class="person-link">
+            View details for {{ person.name }}
+        </a>
         <div class="user">
             <h3>{{ person.name }}</h3>
             <p><strong>Title:</strong> {{ person.title }}</p>
