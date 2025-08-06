@@ -29,7 +29,7 @@ def results_view(request):
                 {
                     "queryType": "auto",
                     "query": [{"pattern": query}],
-                    "netid": ""
+                    "netid": "tj435"
                 }
             ]
         }
