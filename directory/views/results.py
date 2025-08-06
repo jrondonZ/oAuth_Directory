@@ -1,9 +1,10 @@
 # directory/views/results.py
 from django.shortcuts import render
 import requests
-from directory.services.oauth import get_oauth_token
+from directory.services.oauth import get_oauth_token, create_oauth_session
 from requests_oauthlib import OAuth2Session
 from django.conf import settings
+
 import json
 
 
@@ -15,11 +16,9 @@ def results_view(request):
 
     if query:
         #Get OAuth token via oauth.py
-        token = get_oauth_token()
-        access_token = token["access_token"]
+        oauth = create_oauth_session()
 
         headers = {
-            "Authorization": f"Bearer {access_token}",
             "Content-Type": "application/json"
         }
 
@@ -37,8 +36,7 @@ def results_view(request):
         url = "https://gw-dev.its.yale.edu/soa-gateway/yaledir/search/v2"
 
         try:
-            oauth = OAuth2Session(settings.OAUTH_CLIENT_ID, token=token)
-            response = requests.post(url, headers = headers, json = payload)
+            response = oauth.post(url, headers = headers, json = payload)
             if response.status_code == 200:
                 data = response.json()
                 records = data.get("Records", {}).get("Record", [])[:20]
