@@ -38,10 +38,14 @@ def results_view(request):
         try:
             response = oauth.post(url, headers = headers, json = payload)
             if response.status_code == 200:
-                data = response.json()
-                records = data.get("Records", {}).get("Record", [])[:20]
+                 data = response.json()
+                 raw_records = data.get("Records", {}).get("Record", [])
 
-                for person in records:
+                 if isinstance(raw_records, dict):
+                    raw_records = [raw_records]
+
+                 records = raw_records[:20]
+                 for person in records:
                     results.append({
                         "name": person.get("DisplayName"),
                         "title": person.get("DirectoryTitle"),
@@ -54,5 +58,6 @@ def results_view(request):
                 print("API error:", response.status_code, response.text)
         except Exception as e:
             print("OAuth request failed:", e)
+
 
     return render(request, "directory/results.html", {"results": results, "query": query})
